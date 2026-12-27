@@ -121,11 +121,13 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+      transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), background 0.12s ease, border-color 0.12s ease, box-shadow 0.1s ease;
     }
 
-    .book-section-chip:active {
-      transform: scale(0.96);
+    .book-section-chip:active,
+    .book-section-chip.is-pressed {
+      transform: scale(0.95) translateY(1px);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
     }
 
     .book-section-chip.match-available {
@@ -177,8 +179,9 @@
       transition: transform 0.1s ease, background 0.12s ease;
     }
 
-    .icon-circle-btn:active {
-      transform: scale(0.93);
+    .icon-circle-btn:active,
+    .icon-circle-btn.is-pressed {
+      transform: scale(0.92);
       background: var(--key-dark-active);
     }
 
@@ -223,18 +226,20 @@
       justify-content: center;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+      transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), background 0.12s ease, border-color 0.12s ease, box-shadow 0.1s ease;
     }
 
-    .stanza-circle:active {
-      transform: scale(0.9);
+    .stanza-circle:active,
+    .stanza-circle.is-pressed {
+      transform: scale(0.86);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45);
     }
 
     .stanza-circle.selected {
       background: var(--accent-blue);
       border-color: #7cc0ff;
       color: var(--text-white);
-      box-shadow: none;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2) inset;
     }
 
     .display-box {
@@ -353,7 +358,7 @@
       align-items: center;
       justify-content: center;
       user-select: none;
-      transition: transform 0.08s ease, background 0.12s ease, opacity 0.12s ease;
+      transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1), background 0.12s ease, opacity 0.12s ease, box-shadow 0.09s ease;
     }
 
     html[data-text-size="large"] .key-btn:not(.fn-reset-red):not(.fn-amber):not(.fn-show) {
@@ -361,9 +366,11 @@
       font-weight: 600;
     }
 
-    .key-btn:active:not(:disabled) {
-      transform: scale(0.96);
+    .key-btn:active:not(:disabled),
+    .key-btn.is-pressed:not(:disabled) {
+      transform: scale(0.93) translateY(2px);
       background: var(--key-dark-active);
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.42);
     }
 
     .key-btn.fn-reset-red {
@@ -374,8 +381,11 @@
       font-weight: 700;
     }
 
-    .key-btn.fn-reset-red:active {
-      background: rgba(255, 94, 87, 0.28);
+    .key-btn.fn-reset-red:active,
+    .key-btn.fn-reset-red.is-pressed {
+      background: rgba(255, 94, 87, 0.32);
+      transform: scale(0.93) translateY(2px);
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.32);
     }
 
     .key-btn.fn-amber {
@@ -397,23 +407,37 @@
       box-shadow: none;
     }
 
+    .key-btn.fn-amber.available:active,
+    .key-btn.fn-amber.available.is-pressed {
+      transform: scale(0.93) translateY(2px);
+      background: rgba(255, 159, 10, 0.38);
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.3);
+    }
+
     .key-btn.fn-amber.available.active {
       background: var(--accent-amber);
       color: #000000;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.25);
     }
 
     .key-btn.fn-show {
-      background: linear-gradient(180deg, var(--accent-show-bright), var(--accent-show));
+      background-color: var(--accent-show);
+      background-image: linear-gradient(180deg, var(--accent-show-bright), var(--accent-show));
       border: 2px solid #8ef59e;
       color: #041d08;
       font-size: clamp(1.08rem, 2.1vw, 1.4rem);
       font-weight: 800;
       letter-spacing: 0.02em;
-      box-shadow: none;
+      box-shadow: 0 3px 0 rgba(12, 92, 24, 0.55);
     }
 
-    .key-btn.fn-show:active {
-      background: #4be864;
+    .key-btn.fn-show:active,
+    .key-btn.fn-show.is-pressed {
+      background-color: #1ea832;
+      background-image: linear-gradient(180deg, #27c23d, #18942b);
+      border-color: #b7fac1;
+      transform: scale(0.96) translateY(2px);
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.28);
     }
 
     @media (min-width: 600px) {
@@ -573,6 +597,12 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      transition: transform 0.09s ease, background 0.12s ease;
+    }
+
+    .small-action-btn:active,
+    .small-action-btn.is-pressed {
+      transform: scale(0.93);
     }
 
     .close-btn {
@@ -588,6 +618,13 @@
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 0.09s ease, background 0.12s ease;
+    }
+
+    .close-btn:active,
+    .close-btn.is-pressed {
+      transform: scale(0.9);
+      background: var(--key-dark-active);
     }
 
     .form-group {
@@ -636,6 +673,12 @@
       background: rgba(255, 159, 10, 0.14);
       color: var(--accent-amber);
       cursor: pointer;
+      transition: transform 0.09s ease, background 0.12s ease;
+    }
+
+    .btn-restore:active,
+    .btn-restore.is-pressed {
+      transform: scale(0.97);
     }
 
     .edit-default-btn {
@@ -650,6 +693,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.09s ease, background 0.12s ease;
+    }
+
+    .edit-default-btn:active,
+    .edit-default-btn.is-pressed {
+      transform: scale(0.92);
     }
 
     .edit-default-btn.open {
@@ -694,6 +743,15 @@
       font-weight: 600;
       border: none;
       cursor: pointer;
+      transition: transform 0.09s ease, filter 0.12s ease;
+    }
+
+    .btn-cancel:active,
+    .btn-cancel.is-pressed,
+    .btn-save:active,
+    .btn-save.is-pressed {
+      transform: scale(0.96);
+      filter: brightness(0.92);
     }
 
     .btn-cancel {
@@ -790,6 +848,12 @@
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
+      transition: transform 0.09s ease, background 0.12s ease;
+    }
+
+    .book-songs-btn:active,
+    .book-songs-btn.is-pressed {
+      transform: scale(0.94);
     }
 
     .trash-btn {
@@ -807,8 +871,9 @@
       transition: transform 0.08s ease, background 0.12s ease;
     }
 
-    .trash-btn:active {
-      transform: scale(0.93);
+    .trash-btn:active,
+    .trash-btn.is-pressed {
+      transform: scale(0.92);
       background: rgba(255, 94, 87, 0.28);
     }
 
@@ -838,9 +903,12 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
+      transition: transform 0.09s ease, background 0.12s ease;
     }
 
-    .song-item-btn:active {
+    .song-item-btn:active,
+    .song-item-btn.is-pressed {
+      transform: scale(0.985);
       background: var(--key-dark-active);
     }
 
@@ -1033,11 +1101,12 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease;
+      transition: transform 0.09s ease, background 0.14s ease, border-color 0.14s ease;
     }
 
-    .settings-pill-btn:active {
-      transform: scale(0.98);
+    .settings-pill-btn:active,
+    .settings-pill-btn.is-pressed {
+      transform: scale(0.975);
       background: var(--bg-surface-2);
     }
 
@@ -1071,15 +1140,16 @@
       position: relative;
       z-index: 2;
       touch-action: manipulation;
-      transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+      transition: transform 0.09s ease, background 0.12s ease, border-color 0.12s ease;
     }
 
     .settings-dash-item > span {
       pointer-events: none;
     }
 
-    .settings-dash-item:active {
-      transform: scale(0.985);
+    .settings-dash-item:active,
+    .settings-dash-item.is-pressed {
+      transform: scale(0.98);
       background: var(--key-dark-active);
       border-color: var(--accent-blue);
     }
@@ -1221,7 +1291,7 @@
     .stanza-circle.selected {
       background: var(--accent-blue);
       border-color: rgba(255, 255, 255, 0.65);
-      box-shadow: none;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2) inset;
     }
 
     .small-action-btn {
@@ -1291,11 +1361,12 @@
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease;
+      transition: transform 0.09s ease, border-color 0.12s ease, background 0.12s ease;
     }
 
-    .seg-btn:active {
-      transform: scale(0.97);
+    .seg-btn:active,
+    .seg-btn.is-pressed {
+      transform: scale(0.95);
     }
 
     .seg-btn.active {
@@ -1323,11 +1394,12 @@
       font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.08s ease, border-color 0.12s ease;
+      transition: transform 0.09s ease, border-color 0.12s ease;
     }
 
-    .accent-swatch-btn:active {
-      transform: scale(0.95);
+    .accent-swatch-btn:active,
+    .accent-swatch-btn.is-pressed {
+      transform: scale(0.93);
     }
 
     .accent-swatch-btn.active {
@@ -1730,6 +1802,28 @@
     const defaultApiInput = document.getElementById("defaultApiInput");
     const defaultRundownIdInput = document.getElementById("defaultRundownIdInput");
     const apiSavedInfo = document.getElementById("apiSavedInfo");
+
+    /* Kurzes haptisch-visuelles Druck-Feedback für Touch & Maus */
+    function bindPressFeedback() {
+      const clearPressed = () => {
+        document.querySelectorAll(".is-pressed").forEach((el) => {
+          el.classList.remove("is-pressed");
+        });
+      };
+
+      document.addEventListener("pointerdown", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn || btn.disabled) return;
+        btn.classList.add("is-pressed");
+      });
+
+      document.addEventListener("pointerup", clearPressed);
+      document.addEventListener("pointercancel", clearPressed);
+      document.addEventListener("pointerleave", clearPressed);
+      window.addEventListener("blur", clearPressed);
+    }
+
+    bindPressFeedback();
 
     function setH2RStatus(msg, mode = "") {
       h2rStatusBar.textContent = msg;
