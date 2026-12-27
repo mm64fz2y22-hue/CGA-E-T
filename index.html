@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta name="theme-color" content="#0a84ff" />
+  <meta name="theme-color" content="#6e948c" />
   <link rel="manifest" href="./manifest.json" />
   <title>Liedereingabe</title>
   <style>
@@ -83,6 +83,24 @@
       gap: 8px;
     }
 
+    .clock-pill {
+      flex: 1;
+      height: clamp(44px, 5.6vh, 52px);
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-white);
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
     .songbooks-strip {
       flex: 1;
       min-height: 76px;
@@ -121,6 +139,9 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
       transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), background 0.12s ease, border-color 0.12s ease, box-shadow 0.1s ease;
     }
 
@@ -152,30 +173,21 @@
       opacity: 1;
     }
 
-    .book-section-count {
-      font-size: 0.7rem;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 1px 6px;
-      border-radius: 999px;
-    }
-
-    .book-section-chip.active .book-section-count {
-      background: rgba(0, 0, 0, 0.25);
-      color: #ffffff;
-    }
-
     .icon-circle-btn {
-      width: clamp(44px, 6vh, 54px);
-      height: clamp(44px, 6vh, 54px);
+      width: clamp(44px, 5.6vh, 52px);
+      height: clamp(44px, 5.6vh, 52px);
       flex-shrink: 0;
       border-radius: 50%;
-      border: 2px solid var(--accent-blue);
-      background: var(--bg-surface-2);
-      color: var(--text-white);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--accent-blue);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
       transition: transform 0.1s ease, background 0.12s ease;
     }
 
@@ -186,8 +198,8 @@
     }
 
     .icon-circle-btn svg {
-      width: 19px;
-      height: 19px;
+      width: 21px;
+      height: 21px;
       fill: currentColor;
     }
 
@@ -197,6 +209,7 @@
       border-radius: 18px;
       padding: 8px 8px;
       overflow: hidden;
+      touch-action: none;
     }
 
     .stanzas-grid {
@@ -226,6 +239,9 @@
       justify-content: center;
       cursor: pointer;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: none;
       transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1), background 0.12s ease, border-color 0.12s ease, box-shadow 0.1s ease;
     }
 
@@ -243,23 +259,25 @@
     }
 
     .display-box {
+      position: relative;
       background: linear-gradient(155deg, #1685f7, var(--accent-blue-dark));
       border: 1.5px solid rgba(255, 255, 255, 0.25);
       border-radius: 22px;
-      padding: 12px 16px;
-      min-height: clamp(114px, 16vh, 158px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      padding: 18px 20px;
+      min-height: clamp(148px, 21vh, 196px);
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
       gap: 6px;
+      align-items: center;
       box-shadow: none;
     }
 
     .display-line-row {
       display: flex;
-      align-items: baseline;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
       min-width: 0;
+      height: 100%;
     }
 
     .line-badge {
@@ -272,28 +290,31 @@
       background: rgba(0, 0, 0, 0.28);
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 6px;
-      padding: 2px 6px;
+      padding: 3px 7px;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .line-song {
-      font-size: clamp(1.18rem, 2.7vw, 1.7rem);
+      font-size: clamp(1.38rem, 3.3vw, 2.05rem);
       font-weight: 800;
       letter-spacing: -0.015em;
-      line-height: 1.18;
+      line-height: 1.1;
       color: #ffffff;
-      word-break: break-word;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       min-width: 0;
     }
 
     .line-title {
-      font-size: clamp(0.86rem, 1.7vw, 1.06rem);
-      font-weight: 500;
+      font-size: clamp(1.02rem, 2.15vw, 1.32rem);
+      font-weight: 600;
       color: #ffffff;
-      line-height: 1.25;
+      line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      min-height: 1.1em;
       min-width: 0;
     }
 
@@ -303,12 +324,11 @@
     }
 
     .line-songbook {
-      font-size: clamp(0.82rem, 1.5vw, 0.98rem);
+      font-size: clamp(0.96rem, 1.9vw, 1.2rem);
       font-weight: 800;
       color: #ffffff;
       letter-spacing: 0.01em;
-      line-height: 1.2;
-      min-height: 1em;
+      line-height: 1.15;
       min-width: 0;
       white-space: nowrap;
       overflow: hidden;
@@ -316,13 +336,17 @@
     }
 
     .h2r-status-bar {
-      font-size: 0.72rem;
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 6px;
+      font-size: 0.68rem;
       font-weight: 600;
       color: rgba(255, 255, 255, 0.88);
-      min-height: 1em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      pointer-events: none;
     }
 
     .h2r-status-bar.ok {
@@ -358,6 +382,9 @@
       align-items: center;
       justify-content: center;
       user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
       transition: transform 0.09s cubic-bezier(0.22, 1, 0.36, 1), background 0.12s ease, opacity 0.12s ease, box-shadow 0.09s ease;
     }
 
@@ -421,23 +448,22 @@
     }
 
     .key-btn.fn-show {
-      background-color: var(--accent-show);
-      background-image: linear-gradient(180deg, var(--accent-show-bright), var(--accent-show));
-      border: 2px solid #8ef59e;
-      color: #041d08;
-      font-size: clamp(1.08rem, 2.1vw, 1.4rem);
-      font-weight: 800;
+      background: var(--accent-soft-bg);
+      border: 1.5px solid var(--accent-soft-border);
+      color: var(--accent-soft-text);
+      font-size: clamp(1.38rem, 3.1vw, 1.95rem);
+      font-weight: 700;
       letter-spacing: 0.02em;
-      box-shadow: 0 3px 0 rgba(12, 92, 24, 0.55);
+      box-shadow: none;
     }
 
     .key-btn.fn-show:active,
     .key-btn.fn-show.is-pressed {
-      background-color: #1ea832;
-      background-image: linear-gradient(180deg, #27c23d, #18942b);
-      border-color: #b7fac1;
+      background: linear-gradient(180deg, var(--accent-blue), var(--accent-blue-dark));
+      border-color: rgba(255, 255, 255, 0.55);
+      color: #ffffff;
       transform: scale(0.96) translateY(2px);
-      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.28);
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.25);
     }
 
     @media (min-width: 600px) {
@@ -456,7 +482,7 @@
       }
 
       .display-box {
-        padding: 16px 20px;
+        padding: 20px 22px;
       }
     }
 
@@ -489,7 +515,7 @@
       }
 
       .display-box {
-        min-height: 112px;
+        min-height: 148px;
       }
 
       .keypad {
@@ -597,6 +623,8 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      user-select: none;
+      -webkit-user-select: none;
       transition: transform 0.09s ease, background 0.12s ease;
     }
 
@@ -618,6 +646,8 @@
       font-size: 1rem;
       font-weight: 600;
       cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
       transition: transform 0.09s ease, background 0.12s ease;
     }
 
@@ -667,12 +697,14 @@
       flex: 1;
       padding: 11px 14px;
       border-radius: 14px;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
       border: 1px solid rgba(255, 159, 10, 0.45);
       background: rgba(255, 159, 10, 0.14);
       color: var(--accent-amber);
       cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
       transition: transform 0.09s ease, background 0.12s ease;
     }
 
@@ -693,6 +725,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      user-select: none;
+      -webkit-user-select: none;
       transition: transform 0.09s ease, background 0.12s ease;
     }
 
@@ -743,6 +777,8 @@
       font-weight: 600;
       border: none;
       cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
       transition: transform 0.09s ease, filter 0.12s ease;
     }
 
@@ -821,16 +857,6 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .active-tag {
-      font-size: 0.68rem;
-      font-weight: 700;
-      background: var(--accent-blue);
-      color: #ffffff;
-      padding: 1px 7px;
-      border-radius: 999px;
-      flex-shrink: 0;
     }
 
     .book-meta-line {
@@ -1085,37 +1111,6 @@
       color: var(--text-muted);
     }
 
-    /* === SETTINGS BUTTON & MENU === */
-    .settings-pill-btn {
-      width: 100%;
-      height: clamp(44px, 5.6vh, 52px);
-      border-radius: 16px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
-      color: var(--text-white);
-      font-size: 0.96rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.09s ease, background 0.14s ease, border-color 0.14s ease;
-    }
-
-    .settings-pill-btn:active,
-    .settings-pill-btn.is-pressed {
-      transform: scale(0.975);
-      background: var(--bg-surface-2);
-    }
-
-    .settings-pill-btn svg {
-      width: 18px;
-      height: 18px;
-      fill: var(--accent-blue);
-    }
-
     .settings-dash-list {
       display: flex;
       flex-direction: column;
@@ -1140,6 +1135,8 @@
       position: relative;
       z-index: 2;
       touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
       transition: transform 0.09s ease, background 0.12s ease, border-color 0.12s ease;
     }
 
@@ -1210,62 +1207,62 @@
       background: rgba(0, 0, 0, 0.05);
     }
 
-    /* === 5 AKZENTFARBEN MIT ABSTUFUNGEN === */
-    body[data-accent="blue"] {
-      --accent-blue: #0a84ff;
-      --accent-blue-dark: #005ecb;
-      --accent-soft-bg: rgba(10, 132, 255, 0.20);
-      --accent-soft-border: rgba(10, 132, 255, 0.58);
-      --accent-soft-text: #a8d4ff;
-      --accent-glow: rgba(10, 132, 255, 0.34);
-      --display-grad: linear-gradient(155deg, #1a8cff, #005ecb);
+    /* === 5 AKZENTFARBEN (PASTELL / STABILO-PALETTE) === */
+    body[data-accent="sage"] {
+      --accent-blue: #6e948c;
+      --accent-blue-dark: #4f6f68;
+      --accent-soft-bg: rgba(154, 185, 179, 0.20);
+      --accent-soft-border: rgba(154, 185, 179, 0.58);
+      --accent-soft-text: #c2dad5;
+      --accent-glow: rgba(154, 185, 179, 0.34);
+      --display-grad: linear-gradient(155deg, #86aba3, #52736c);
     }
 
-    body[data-accent="indigo"] {
-      --accent-blue: #5e5ce6;
-      --accent-blue-dark: #3f3db8;
-      --accent-soft-bg: rgba(94, 92, 230, 0.20);
-      --accent-soft-border: rgba(94, 92, 230, 0.58);
-      --accent-soft-text: #c6c5ff;
-      --accent-glow: rgba(94, 92, 230, 0.34);
-      --display-grad: linear-gradient(155deg, #7270f2, #3f3db8);
+    body[data-accent="peach"] {
+      --accent-blue: #c9926d;
+      --accent-blue-dark: #9c6a4a;
+      --accent-soft-bg: rgba(235, 198, 168, 0.20);
+      --accent-soft-border: rgba(235, 198, 168, 0.58);
+      --accent-soft-text: #f5dcc8;
+      --accent-glow: rgba(235, 198, 168, 0.34);
+      --display-grad: linear-gradient(155deg, #d8a684, #a06f4e);
     }
 
-    body[data-accent="mint"] {
-      --accent-blue: #00c7be;
-      --accent-blue-dark: #008c86;
-      --accent-soft-bg: rgba(0, 199, 190, 0.20);
-      --accent-soft-border: rgba(0, 199, 190, 0.58);
-      --accent-soft-text: #99f0ec;
-      --accent-glow: rgba(0, 199, 190, 0.34);
-      --display-grad: linear-gradient(155deg, #1ad6cd, #008c86);
+    body[data-accent="rose"] {
+      --accent-blue: #c8746d;
+      --accent-blue-dark: #9b514b;
+      --accent-soft-bg: rgba(217, 138, 130, 0.20);
+      --accent-soft-border: rgba(217, 138, 130, 0.58);
+      --accent-soft-text: #f0bdb8;
+      --accent-glow: rgba(217, 138, 130, 0.34);
+      --display-grad: linear-gradient(155deg, #d4837c, #9f554f);
     }
 
-    body[data-accent="orange"] {
-      --accent-blue: #ff9f0a;
-      --accent-blue-dark: #c97700;
-      --accent-soft-bg: rgba(255, 159, 10, 0.20);
-      --accent-soft-border: rgba(255, 159, 10, 0.58);
-      --accent-soft-text: #ffd694;
-      --accent-glow: rgba(255, 159, 10, 0.34);
-      --display-grad: linear-gradient(155deg, #ffb033, #c97700);
+    body[data-accent="olive"] {
+      --accent-blue: #9a9966;
+      --accent-blue-dark: #737247;
+      --accent-soft-bg: rgba(197, 195, 155, 0.20);
+      --accent-soft-border: rgba(197, 195, 155, 0.58);
+      --accent-soft-text: #deddc0;
+      --accent-glow: rgba(197, 195, 155, 0.34);
+      --display-grad: linear-gradient(155deg, #aca976, #78774b);
     }
 
-    body[data-accent="coral"] {
-      --accent-blue: #ff453a;
-      --accent-blue-dark: #c4271e;
-      --accent-soft-bg: rgba(255, 69, 58, 0.20);
-      --accent-soft-border: rgba(255, 69, 58, 0.58);
-      --accent-soft-text: #ffb4af;
-      --accent-glow: rgba(255, 69, 58, 0.34);
-      --display-grad: linear-gradient(155deg, #ff5e54, #c4271e);
+    body[data-accent="lavender"] {
+      --accent-blue: #8b7ea8;
+      --accent-blue-dark: #665982;
+      --accent-soft-bg: rgba(179, 168, 201, 0.20);
+      --accent-soft-border: rgba(179, 168, 201, 0.58);
+      --accent-soft-text: #d7cde8;
+      --accent-glow: rgba(179, 168, 201, 0.34);
+      --display-grad: linear-gradient(155deg, #9d90ba, #6a5d87);
     }
 
-    body[data-mode="light"][data-accent="blue"] { --accent-soft-text: #0055b3; }
-    body[data-mode="light"][data-accent="indigo"] { --accent-soft-text: #3634a3; }
-    body[data-mode="light"][data-accent="mint"] { --accent-soft-text: #006b66; }
-    body[data-mode="light"][data-accent="orange"] { --accent-soft-text: #9c5c00; }
-    body[data-mode="light"][data-accent="coral"] { --accent-soft-text: #b81d14; }
+    body[data-mode="light"][data-accent="sage"] { --accent-soft-text: #3d5c56; }
+    body[data-mode="light"][data-accent="peach"] { --accent-soft-text: #825232; }
+    body[data-mode="light"][data-accent="rose"] { --accent-soft-text: #8a3d37; }
+    body[data-mode="light"][data-accent="olive"] { --accent-soft-text: #595830; }
+    body[data-mode="light"][data-accent="lavender"] { --accent-soft-text: #50436b; }
 
     /* Apply stepped accent colors to songbooks, stanzas, display & chips */
     .display-box {
@@ -1361,6 +1358,8 @@
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
       transition: transform 0.09s ease, border-color 0.12s ease, background 0.12s ease;
     }
 
@@ -1394,6 +1393,8 @@
       font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
       transition: transform 0.09s ease, border-color 0.12s ease;
     }
 
@@ -1412,25 +1413,24 @@
       border-radius: 50%;
       border: 2px solid rgba(255, 255, 255, 0.4);
     }
-
   </style>
 </head>
 <body>
   <main class="app-shell">
     <div class="left-pane">
       <header class="top-bar">
-        <button id="settingsMainBtn" class="settings-pill-btn" type="button" aria-label="Einstellungen öffnen">
+        <div id="clockPill" class="clock-pill" aria-label="Aktuelle Uhrzeit">--:--</div>
+        <button id="settingsMainBtn" class="icon-circle-btn" type="button" aria-label="Einstellungen öffnen" title="Einstellungen">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 15.6 12 3.6 3.6 0 0 1 12 15.6z"/>
           </svg>
-          <span>Einstellungen</span>
         </button>
       </header>
 
       <section class="display-box" aria-live="polite">
         <div class="display-line-row">
           <span class="line-badge">LINE 1</span>
-          <div id="lineSong" class="line-song">Lied 0</div>
+          <div id="lineSong" class="line-song"></div>
         </div>
         <div class="display-line-row">
           <span class="line-badge">LINE 2</span>
@@ -1581,27 +1581,32 @@
     </div>
   </div>
 
-  <!-- Modal 4: API & Rundown ID -->
+  <!-- Modal 4: API, Project ID & Rundown ID -->
   <div id="apiModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="apiModalTitle">
     <div class="sheet-modal">
       <div class="modal-header">
-        <h2 id="apiModalTitle">API & Rundown ID</h2>
+        <h2 id="apiModalTitle">API, Project & Rundown ID</h2>
       </div>
 
       <form id="apiForm">
         <div class="form-group">
-          <label for="apiInput">API</label>
+          <label for="apiInput">Host / IP & Port (z. B. 10.10.10.100:4001)</label>
           <input id="apiInput" type="text" autocomplete="off" />
         </div>
 
         <div class="form-group">
-          <label for="rundownIdInput">Rundown ID</label>
+          <label for="projectIdInput">Project ID</label>
+          <input id="projectIdInput" type="text" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label for="rundownIdInput">Graphic / Rundown ID</label>
           <input id="rundownIdInput" type="text" autocomplete="off" />
         </div>
 
         <div class="restore-row">
           <button id="restoreDefaultApiBtn" class="btn-restore" type="button">
-            Standard wiederherstellen (192.168.178.20 / 5MMWQ)
+            Standard wiederherstellen (10.10.10.100:4001 / ABCD / UI9P4)
           </button>
           <button id="editDefaultApiBtn" class="edit-default-btn" type="button" aria-label="Wiederherstellbare Standardwerte bearbeiten" title="Standardwerte bearbeiten">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1611,8 +1616,12 @@
         </div>
         <div id="defaultEditPanel" class="default-edit-panel">
           <div class="form-group">
-            <label for="defaultApiInput">Wiederherstellbare Standard-API</label>
+            <label for="defaultApiInput">Wiederherstellbare Standard-API (Host:Port)</label>
             <input id="defaultApiInput" type="text" autocomplete="off" />
+          </div>
+          <div class="form-group">
+            <label for="defaultProjectIdInput">Wiederherstellbare Standard-Project ID</label>
+            <input id="defaultProjectIdInput" type="text" autocomplete="off" />
           </div>
           <div class="form-group" style="margin-bottom: 0;">
             <label for="defaultRundownIdInput">Wiederherstellbare Standard-Rundown ID</label>
@@ -1632,11 +1641,13 @@
 
   <script>
     const FALLBACK_MAX_DIGITS = 4;
-    const DEFAULT_API = "192.168.178.20";
-    const DEFAULT_RUNDOWN_ID = "5MMWQ";
-    const CONFIG_STORAGE_KEY = "appApiRundownConfig_v1";
+    const DEFAULT_API = "10.10.10.100:4001";
+    const DEFAULT_PROJECT_ID = "ABCD";
+    const DEFAULT_RUNDOWN_ID = "UI9P4";
+    const CONFIG_STORAGE_KEY = "appApiRundownConfig_v3";
+    const DEFAULT_API_STORAGE_KEY = "appApiRundownDefaults_v3";
     const BOOKS_STORAGE_KEY = "appSongbooksCollection_v3";
-    const MAPPING_STORAGE_KEY = "appLineFieldMapping_v4";
+    const MAPPING_STORAGE_KEY = "appLineFieldMapping_v5";
 
     const JSON_FIELDS = [
       { key: "Liednummer", label: "Nummer", token: "{Nummer}" },
@@ -1647,8 +1658,6 @@
       { key: "Strophen", label: "Strophen", token: "{Strophen}" }
     ];
 
-    const DEFAULT_API_STORAGE_KEY = "appApiRundownDefaults_v1";
-
     const DEFAULT_MAPPING = {
       line1: {
         fields: ["Liednummer", "Liedauswahl", "Strophen"],
@@ -1658,7 +1667,7 @@
           Liedtitel: { before: "", after: "" },
           Autor: { before: "", after: "" },
           Liederbuch: { before: "", after: "" },
-          Strophen: { before: " (", after: ")" }
+          Strophen: { before: " (Str. ", after: ")" }
         }
       },
       line2: {
@@ -1763,6 +1772,7 @@
     let songNotFoundInAnyBook = false;
     const selectedStanzas = new Set();
 
+    const clockPill = document.getElementById("clockPill");
     const songbooksStrip = document.getElementById("songbooksStrip");
     const aKeyBtn = document.getElementById("aKeyBtn");
     const stanzasGrid = document.getElementById("stanzasGrid");
@@ -1796,12 +1806,24 @@
     const restoreDefaultApiBtn = document.getElementById("restoreDefaultApiBtn");
     const apiForm = document.getElementById("apiForm");
     const apiInput = document.getElementById("apiInput");
+    const projectIdInput = document.getElementById("projectIdInput");
     const rundownIdInput = document.getElementById("rundownIdInput");
     const editDefaultApiBtn = document.getElementById("editDefaultApiBtn");
     const defaultEditPanel = document.getElementById("defaultEditPanel");
     const defaultApiInput = document.getElementById("defaultApiInput");
+    const defaultProjectIdInput = document.getElementById("defaultProjectIdInput");
     const defaultRundownIdInput = document.getElementById("defaultRundownIdInput");
     const apiSavedInfo = document.getElementById("apiSavedInfo");
+
+    /* Live-Uhrzeit ohne Sekunden (HH:MM) */
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      if (clockPill) clockPill.textContent = `${hh}:${mm}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
 
     /* Kurzes haptisch-visuelles Druck-Feedback für Touch & Maus */
     function bindPressFeedback() {
@@ -1839,7 +1861,6 @@
       return songbooks[activeBookIndex];
     }
 
-    /* Ermittelt die maximale Anzahl Stellen aus der größten Liednummer in den importierten Liederbüchern */
     function getMaxAllowedDigits() {
       let maxNum = 0;
       for (const book of songbooks) {
@@ -1857,8 +1878,8 @@
     }
 
     function getSongNumberDisplay() {
-      const base = currentDigits.length > 0 ? currentDigits : "0";
-      return hasVariantA ? `${base}a` : base;
+      const base = currentDigits.length > 0 ? currentDigits : "";
+      return hasVariantA && base ? `${base}a` : base;
     }
 
     function normalizeCode(code) {
@@ -1866,7 +1887,7 @@
     }
 
     function findSongInBook(book, code) {
-      if (!book || !Array.isArray(book.songs)) return null;
+      if (!book || !Array.isArray(book.songs) || !code) return null;
       const target = normalizeCode(code);
       return book.songs.find((s) => normalizeCode(s.code) === target) || null;
     }
@@ -1921,7 +1942,7 @@
     }
 
     function buildRecordForSong(song, bookName, codeDisplay) {
-      const rawNum = song ? String(song.number ?? codeDisplay.replace(/a$/i, "")) : (currentDigits || "0");
+      const rawNum = song ? String(song.number ?? codeDisplay.replace(/a$/i, "")) : currentDigits;
       const rawSel = song ? String(song.selection ?? (hasVariantA ? "A" : "")) : (hasVariantA ? "A" : "");
       return {
         Liednummer: rawNum,
@@ -1934,7 +1955,7 @@
       };
     }
 
-    let currentResolvedRecord = buildRecordForSong(null, getActiveBook().name, "0");
+    let currentResolvedRecord = buildRecordForSong(null, "", "");
 
     function resolveSongAndSwitchBook(code) {
       const hasInput = currentDigits.length > 0 || hasVariantA;
@@ -1948,7 +1969,7 @@
 
       if (!hasInput) {
         songNotFoundInAnyBook = false;
-        currentResolvedRecord = buildRecordForSong(null, activeBook.name, "0");
+        currentResolvedRecord = buildRecordForSong(null, "", "");
         return;
       }
 
@@ -1971,7 +1992,7 @@
       }
 
       songNotFoundInAnyBook = true;
-      currentResolvedRecord = buildRecordForSong(null, getActiveBook().name, code);
+      currentResolvedRecord = buildRecordForSong(null, "", code);
     }
 
     function formatLineFromConfig(lineCfg, record, asHtml = false) {
@@ -1992,10 +2013,20 @@
     }
 
     function getFormattedLines(asHtml = false) {
-      const songNum = getSongNumberDisplay();
       const hasInput = currentDigits.length > 0 || hasVariantA;
-      const fallbackL1 = asHtml ? `Lied <strong style="font-weight:800;color:#ffffff;">${escapeHtml(songNum)}</strong>` : `Lied ${songNum}`;
-      const l1 = formatLineFromConfig(lineMapping.line1, currentResolvedRecord, asHtml) || fallbackL1;
+      if (!hasInput && !hasCustomSong) {
+        const stanzasOnly = formatStanzasLogic(selectedStanzas);
+        if (stanzasOnly) {
+          return {
+            line1: asHtml ? `(Str. ${escapeHtml(stanzasOnly)})` : `(Str. ${stanzasOnly})`,
+            line2: "",
+            line3: ""
+          };
+        }
+        return { line1: "", line2: "", line3: "" };
+      }
+
+      const l1 = formatLineFromConfig(lineMapping.line1, currentResolvedRecord, asHtml);
       const l2 = hasInput && songNotFoundInAnyBook && !hasCustomSong
         ? (asHtml ? `<strong style="font-weight:700;color:#ffffff;">Nicht in den Liederbüchern gefunden</strong>` : "Nicht in den Liederbüchern gefunden")
         : formatLineFromConfig(lineMapping.line2, currentResolvedRecord, asHtml);
@@ -2008,7 +2039,16 @@
       songbooksStrip.classList.toggle("single-book", songbooks.length === 1);
       if (songbooks.length === 0) {
         songbooksStrip.classList.add("single-book");
-        songbooksStrip.innerHTML = `<div class="empty-hint" style="padding:4px 8px;">Keine Liederbuch-Abschnitte</div>`;
+        const importChip = document.createElement("button");
+        importChip.type = "button";
+        importChip.className = "book-section-chip match-available";
+        importChip.title = "Liederbuch importieren";
+        importChip.textContent = "Liederbuch importieren";
+        importChip.addEventListener("click", () => {
+          importFileInput.value = "";
+          importFileInput.click();
+        });
+        songbooksStrip.appendChild(importChip);
         return;
       }
 
@@ -2019,15 +2059,25 @@
         const chip = document.createElement("button");
         chip.type = "button";
         let stateClasses = "";
-        if (hasInput) {
+        let isActive = false;
+
+        if (!hasInput) {
+          stateClasses = " match-available";
+          isActive = false;
+        } else {
           const hasMatch = !!findSongInBook(book, currentCode);
-          stateClasses = hasMatch ? " match-available" : " no-match";
+          if (songNotFoundInAnyBook) {
+            stateClasses = " no-match";
+            isActive = false;
+          } else {
+            stateClasses = hasMatch ? " match-available" : " no-match";
+            isActive = idx === activeBookIndex && hasMatch;
+          }
         }
-        chip.className = `book-section-chip${stateClasses}${idx === activeBookIndex ? " active" : ""}`;
+
+        chip.className = `book-section-chip${stateClasses}${isActive ? " active" : ""}`;
         chip.title = `${book.name} auswählen`;
-        chip.innerHTML = `
-          <span>${escapeHtml(book.name)}</span>
-        `;
+        chip.innerHTML = `<span>${escapeHtml(book.name)}</span>`;
         chip.addEventListener("click", () => {
           activeBookIndex = idx;
           hasCustomSong = false;
@@ -2038,28 +2088,70 @@
       });
     }
 
+    /* Strophen 1–12: per Klick & per Ziehen/Wischen auswählbar */
+    const stanzaCircles = [];
+    let isDraggingStanzas = false;
+    let dragSelectMode = true;
+    const touchedDuringDrag = new Set();
+
+    function applyStanzaSelection(stanza, shouldSelect) {
+      const circle = stanzaCircles[stanza - 1];
+      if (!circle) return;
+      if (shouldSelect) {
+        selectedStanzas.add(stanza);
+        circle.classList.add("selected");
+        circle.setAttribute("aria-pressed", "true");
+      } else {
+        selectedStanzas.delete(stanza);
+        circle.classList.remove("selected");
+        circle.setAttribute("aria-pressed", "false");
+      }
+      if (!isShown) {
+        renderDisplay();
+      }
+    }
+
     for (let stanza = 1; stanza <= 12; stanza++) {
       const circle = document.createElement("button");
       circle.type = "button";
       circle.className = "stanza-circle";
       circle.textContent = stanza;
+      circle.dataset.stanza = String(stanza);
       circle.setAttribute("aria-pressed", "false");
-      circle.addEventListener("click", () => {
-        if (selectedStanzas.has(stanza)) {
-          selectedStanzas.delete(stanza);
-          circle.classList.remove("selected");
-          circle.setAttribute("aria-pressed", "false");
-        } else {
-          selectedStanzas.add(stanza);
-          circle.classList.add("selected");
-          circle.setAttribute("aria-pressed", "true");
-        }
-        if (!isShown) {
-          renderDisplay();
-        }
-      });
+      stanzaCircles.push(circle);
       stanzasGrid.appendChild(circle);
     }
+
+    stanzasGrid.addEventListener("pointerdown", (e) => {
+      const el = e.target.closest(".stanza-circle");
+      if (!el) return;
+      e.preventDefault();
+      const stanza = Number(el.dataset.stanza);
+      isDraggingStanzas = true;
+      touchedDuringDrag.clear();
+      dragSelectMode = !selectedStanzas.has(stanza);
+      touchedDuringDrag.add(stanza);
+      applyStanzaSelection(stanza, dragSelectMode);
+    });
+
+    stanzasGrid.addEventListener("pointermove", (e) => {
+      if (!isDraggingStanzas) return;
+      const hit = document.elementFromPoint(e.clientX, e.clientY);
+      const el = hit && hit.closest ? hit.closest(".stanza-circle") : null;
+      if (!el) return;
+      const stanza = Number(el.dataset.stanza);
+      if (touchedDuringDrag.has(stanza)) return;
+      touchedDuringDrag.add(stanza);
+      applyStanzaSelection(stanza, dragSelectMode);
+    });
+
+    function endStanzaDrag() {
+      isDraggingStanzas = false;
+      touchedDuringDrag.clear();
+    }
+
+    document.addEventListener("pointerup", endStanzaDrag);
+    document.addEventListener("pointercancel", endStanzaDrag);
 
     function clearOnlyStanzas() {
       selectedStanzas.clear();
@@ -2077,7 +2169,6 @@
       renderSongbooksStrip();
       updateAKeyState();
 
-      const activeBook = getActiveBook();
       document.title = "Liedereingabe";
 
       const linesHtml = getFormattedLines(true);
@@ -2092,111 +2183,70 @@
       lineSongbook.innerHTML = linesHtml.line3;
     }
 
-    /* H2R-API-Versand: testet gängige H2R-Endpunkte für LINE 1–3 und SHOW */
-    function buildH2RCandidates(apiValue, rundownIdValue, lineKey, textValue) {
-      const rawApi = String(apiValue || DEFAULT_API).trim().replace(/\/+$/, "");
-      const cleanId = encodeURIComponent(String(rundownIdValue || DEFAULT_RUNDOWN_ID).trim());
-      const hostBase = /^https?:\/\//i.test(rawApi) ? rawApi : `http://${rawApi}`;
-
-      const lineUrls = [
-        `${hostBase}/api/${cleanId}/${lineKey}`,
-        `${hostBase}/api/rundown/${cleanId}/${lineKey}`,
-        `${hostBase}/api/v1/rundown/${cleanId}/${lineKey}`
-      ];
-
-      const payloads = [
-        { text: textValue },
-        { value: textValue },
-        { content: textValue }
-      ];
-
-      const attempts = [];
-      for (const url of lineUrls) {
-        for (const bodyObj of payloads) {
-          attempts.push({ url, method: "POST", body: JSON.stringify(bodyObj) });
-          attempts.push({ url, method: "PUT", body: JSON.stringify(bodyObj) });
-        }
-      }
-      return attempts;
+    /* H2R Graphics Remote-Verbindung (Weg 1): erst update, dann show */
+    function buildH2RBaseUrl(cfg) {
+      const rawHost = String(cfg.api || DEFAULT_API).trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
+      const projectId = encodeURIComponent(String(cfg.projectId || DEFAULT_PROJECT_ID).trim());
+      const rundownId = encodeURIComponent(String(cfg.rundownId || DEFAULT_RUNDOWN_ID).trim());
+      return `http://${rawHost}/api/${projectId}/graphic/${rundownId}`;
     }
 
-    async function sendLineWithFallback(apiValue, rundownIdValue, lineKey, textValue) {
-      const attempts = buildH2RCandidates(apiValue, rundownIdValue, lineKey, textValue);
-      let lastError = null;
-
-      for (const att of attempts) {
-        try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 1800);
-          const res = await fetch(att.url, {
-            method: att.method,
-            headers: { "Content-Type": "application/json" },
-            body: att.body,
-            signal: controller.signal
-          });
-          clearTimeout(timer);
-
-          if (res.ok || res.type === "opaque") {
-            return { ok: true, url: att.url, method: att.method };
-          }
-          lastError = new Error(`${att.method} ${att.url} -> HTTP ${res.status}`);
-        } catch (err) {
-          lastError = err;
-        }
-      }
-      throw lastError || new Error("Verbindung fehlgeschlagen");
-    }
-
-    async function sendShowWithFallback(apiValue, rundownIdValue) {
-      const rawApi = String(apiValue || DEFAULT_API).trim().replace(/\/+$/, "");
-      const cleanId = encodeURIComponent(String(rundownIdValue || DEFAULT_RUNDOWN_ID).trim());
-      const hostBase = /^https?:\/\//i.test(rawApi) ? rawApi : `http://${rawApi}`;
-
-      const showUrls = [
-        `${hostBase}/api/${cleanId}/show`,
-        `${hostBase}/api/${cleanId}/live`,
-        `${hostBase}/api/rundown/${cleanId}/show`,
-        `${hostBase}/api/v1/rundown/${cleanId}/show`
-      ];
-
-      for (const url of showUrls) {
-        for (const method of ["POST", "PUT"]) {
-          try {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), 1800);
-            const res = await fetch(url, {
-              method,
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ show: true, live: true }),
-              signal: controller.signal
-            });
-            clearTimeout(timer);
-            if (res.ok || res.type === "opaque") return true;
-          } catch (_) {}
-        }
-      }
-      return false;
-    }
-
-    /* Erst LINE 1–3 an H2R senden, danach anzeigen */
-    async function sendLinesAndShowToH2R() {
-      renderDisplay();
+    async function sendToH2RGraphics(linesPlain) {
       const cfg = getStoredApiConfig();
-      const lines = getFormattedLines();
+      const baseUrl = buildH2RBaseUrl(cfg);
+      const updateUrl = `${baseUrl}/update`;
+      const showUrl = `${baseUrl}/show`;
+      const startedAt = performance.now();
 
-      setH2RStatus(`Sende LINE 1–3 an ${cfg.api} (${cfg.rundownId})...`, "warn");
+      setH2RStatus(`Sende POST update → ${updateUrl} ...`, "warn");
 
       try {
-        await sendLineWithFallback(cfg.api, cfg.rundownId, "line1", lines.line1);
-        await sendLineWithFallback(cfg.api, cfg.rundownId, "line2", lines.line2);
-        await sendLineWithFallback(cfg.api, cfg.rundownId, "line3", lines.line3);
-        await sendShowWithFallback(cfg.api, cfg.rundownId);
+        const updateRes = await fetch(updateUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            line_one: linesPlain.line1,
+            line_two: linesPlain.line2,
+            line_three: linesPlain.line3
+          })
+        });
 
-        isShown = true;
-        setH2RStatus(`H2R aktualisiert & angezeigt (${cfg.rundownId})`, "ok");
-      } catch (_) {
-        isShown = true;
-        setH2RStatus(`H2R nicht erreichbar (${cfg.api} / ${cfg.rundownId})`, "warn");
+        const updateText = (await updateRes.text()).trim();
+        const updateMs = Math.round(performance.now() - startedAt);
+
+        if (!updateRes.ok) {
+          setH2RStatus(
+            `Update: ${updateRes.status} ${updateRes.statusText} • ${updateText || "Fehler"} • ${updateMs} ms`,
+            "warn"
+          );
+          return;
+        }
+
+        const showStart = performance.now();
+        const showRes = await fetch(showUrl, {
+          method: "POST"
+        });
+        const showText = (await showRes.text()).trim();
+        const showMs = Math.round(performance.now() - showStart);
+        const totalMs = Math.round(performance.now() - startedAt);
+
+        if (showRes.ok) {
+          setH2RStatus(
+            `Update ${updateRes.status} OK (${updateMs} ms) • Show ${showRes.status} OK (${showMs} ms) • Gesamt ${totalMs} ms`,
+            "ok"
+          );
+        } else {
+          setH2RStatus(
+            `Update ${updateRes.status} OK • Show: ${showRes.status} ${showRes.statusText} (${showText || "Fehler"})`,
+            "warn"
+          );
+        }
+      } catch (err) {
+        const elapsedMs = Math.round(performance.now() - startedAt);
+        const msg = err && err.message ? err.message : "Netzwerkfehler / Mixed Content";
+        setH2RStatus(`Fehler • ${msg} • ${elapsedMs} ms`, "warn");
       }
     }
 
@@ -2215,7 +2265,6 @@
         const digit = btn.dataset.digit;
         const maxDigits = getMaxAllowedDigits();
         if (currentDigits.length === 0 || currentDigits.length >= maxDigits) {
-          /* Die 0 darf nicht als erste Zahl gewählt werden */
           if (digit === "0") return;
           currentDigits = digit;
         } else {
@@ -2249,7 +2298,6 @@
       const linesHtml = getFormattedLines(true);
       const linesPlain = getFormattedLines(false);
 
-      /* Strophenauswahl an den Punkten entfernen, aber übermittelte Liedinfos & Strophen im Infofeld behalten */
       clearOnlyStanzas();
       isShown = true;
 
@@ -2264,17 +2312,7 @@
       lineTitle.innerHTML = linesHtml.line2;
       lineSongbook.innerHTML = linesHtml.line3;
 
-      const cfg = getStoredApiConfig();
-      setH2RStatus(`Sende LINE 1–3 an ${cfg.api} (${cfg.rundownId})...`, "warn");
-      try {
-        await sendLineWithFallback(cfg.api, cfg.rundownId, "line1", linesPlain.line1);
-        await sendLineWithFallback(cfg.api, cfg.rundownId, "line2", linesPlain.line2);
-        await sendLineWithFallback(cfg.api, cfg.rundownId, "line3", linesPlain.line3);
-        await sendShowWithFallback(cfg.api, cfg.rundownId);
-        setH2RStatus(`H2R aktualisiert & angezeigt (${cfg.rundownId})`, "ok");
-      } catch (_) {
-        setH2RStatus(`H2R nicht erreichbar (${cfg.api} / ${cfg.rundownId})`, "warn");
-      }
+      await sendToH2RGraphics(linesPlain);
     });
 
     function setFeedback(msg, isError = false) {
@@ -2685,7 +2723,6 @@
       }
     });
 
-
     booksCloseBtn.addEventListener("click", closeBooksModal);
     booksModalBackdrop.addEventListener("click", (e) => {
       if (e.target === booksModalBackdrop) closeBooksModal();
@@ -2770,7 +2807,6 @@
       }
     });
 
-    /* Zahnrad-Fenster mit geschützten Parameter-Bausteinen + Textfeldern davor, dazwischen und danach */
     let draftMapping = structuredClone(DEFAULT_MAPPING);
 
     function renderConfigCards() {
@@ -2928,49 +2964,77 @@
       }, 450);
     });
 
-    /* API & Rundown ID Dialog */
+    /* API, Project ID & Rundown ID Dialog */
     function getStoredApiConfig() {
       try {
         const raw = localStorage.getItem(CONFIG_STORAGE_KEY);
-        if (!raw) return { api: DEFAULT_API, rundownId: DEFAULT_RUNDOWN_ID };
+        if (!raw) {
+          return {
+            api: DEFAULT_API,
+            projectId: DEFAULT_PROJECT_ID,
+            rundownId: DEFAULT_RUNDOWN_ID
+          };
+        }
         const parsed = JSON.parse(raw);
         return {
-          api: typeof parsed.api === "string" ? parsed.api : DEFAULT_API,
-          rundownId: typeof parsed.rundownId === "string" ? parsed.rundownId : DEFAULT_RUNDOWN_ID
+          api: typeof parsed.api === "string" && parsed.api.trim() ? parsed.api.trim() : DEFAULT_API,
+          projectId: typeof parsed.projectId === "string" && parsed.projectId.trim() ? parsed.projectId.trim() : DEFAULT_PROJECT_ID,
+          rundownId: typeof parsed.rundownId === "string" && parsed.rundownId.trim() ? parsed.rundownId.trim() : DEFAULT_RUNDOWN_ID
         };
       } catch (_) {
-        return { api: DEFAULT_API, rundownId: DEFAULT_RUNDOWN_ID };
+        return {
+          api: DEFAULT_API,
+          projectId: DEFAULT_PROJECT_ID,
+          rundownId: DEFAULT_RUNDOWN_ID
+        };
       }
     }
 
-    function saveApiConfig(api, rundownId) {
+    function saveApiConfig(api, projectId, rundownId) {
       try {
-        localStorage.setItem(CONFIG_STORAGE_KEY, JSON.stringify({ api, rundownId }));
+        localStorage.setItem(
+          CONFIG_STORAGE_KEY,
+          JSON.stringify({ api, projectId, rundownId })
+        );
       } catch (_) {}
     }
 
     function getStoredDefaultApiConfig() {
       try {
         const raw = localStorage.getItem(DEFAULT_API_STORAGE_KEY);
-        if (!raw) return { api: DEFAULT_API, rundownId: DEFAULT_RUNDOWN_ID };
+        if (!raw) {
+          return {
+            api: DEFAULT_API,
+            projectId: DEFAULT_PROJECT_ID,
+            rundownId: DEFAULT_RUNDOWN_ID
+          };
+        }
         const parsed = JSON.parse(raw);
         return {
           api: typeof parsed.api === "string" && parsed.api.trim() ? parsed.api.trim() : DEFAULT_API,
+          projectId: typeof parsed.projectId === "string" && parsed.projectId.trim() ? parsed.projectId.trim() : DEFAULT_PROJECT_ID,
           rundownId: typeof parsed.rundownId === "string" && parsed.rundownId.trim() ? parsed.rundownId.trim() : DEFAULT_RUNDOWN_ID
         };
       } catch (_) {
-        return { api: DEFAULT_API, rundownId: DEFAULT_RUNDOWN_ID };
+        return {
+          api: DEFAULT_API,
+          projectId: DEFAULT_PROJECT_ID,
+          rundownId: DEFAULT_RUNDOWN_ID
+        };
       }
     }
 
-    function saveDefaultApiConfig(api, rundownId) {
+    function saveDefaultApiConfig(api, projectId, rundownId) {
       try {
-        localStorage.setItem(DEFAULT_API_STORAGE_KEY, JSON.stringify({ api, rundownId }));
+        localStorage.setItem(
+          DEFAULT_API_STORAGE_KEY,
+          JSON.stringify({ api, projectId, rundownId })
+        );
       } catch (_) {}
     }
 
-    function updateRestoreBtnLabel(api, rundownId) {
-      restoreDefaultApiBtn.textContent = `Standard wiederherstellen (${api} / ${rundownId})`;
+    function updateRestoreBtnLabel(api, projectId, rundownId) {
+      restoreDefaultApiBtn.textContent = `Standard wiederherstellen (${api} / ${projectId} / ${rundownId})`;
     }
 
     function openApiModal() {
@@ -2978,12 +3042,14 @@
       const cfg = getStoredApiConfig();
       const defCfg = getStoredDefaultApiConfig();
       apiInput.value = cfg.api;
+      projectIdInput.value = cfg.projectId;
       rundownIdInput.value = cfg.rundownId;
       defaultApiInput.value = defCfg.api;
+      defaultProjectIdInput.value = defCfg.projectId;
       defaultRundownIdInput.value = defCfg.rundownId;
       defaultEditPanel.classList.remove("open");
       editDefaultApiBtn.classList.remove("open");
-      updateRestoreBtnLabel(defCfg.api, defCfg.rundownId);
+      updateRestoreBtnLabel(defCfg.api, defCfg.projectId, defCfg.rundownId);
       apiModalBackdrop.classList.add("open");
     }
 
@@ -2997,12 +3063,17 @@
       apiModalBackdrop.classList.remove("open");
     }
 
-    defaultApiInput.addEventListener("input", () => {
-      updateRestoreBtnLabel(defaultApiInput.value.trim() || DEFAULT_API, defaultRundownIdInput.value.trim() || DEFAULT_RUNDOWN_ID);
-    });
-    defaultRundownIdInput.addEventListener("input", () => {
-      updateRestoreBtnLabel(defaultApiInput.value.trim() || DEFAULT_API, defaultRundownIdInput.value.trim() || DEFAULT_RUNDOWN_ID);
-    });
+    const syncRestoreLabel = () => {
+      updateRestoreBtnLabel(
+        defaultApiInput.value.trim() || DEFAULT_API,
+        defaultProjectIdInput.value.trim() || DEFAULT_PROJECT_ID,
+        defaultRundownIdInput.value.trim() || DEFAULT_RUNDOWN_ID
+      );
+    };
+
+    defaultApiInput.addEventListener("input", syncRestoreLabel);
+    defaultProjectIdInput.addEventListener("input", syncRestoreLabel);
+    defaultRundownIdInput.addEventListener("input", syncRestoreLabel);
 
     apiCancelBtn.addEventListener("click", closeApiModal);
     apiModalBackdrop.addEventListener("click", (e) => {
@@ -3011,20 +3082,27 @@
 
     restoreDefaultApiBtn.addEventListener("click", () => {
       const defApi = defaultApiInput.value.trim() || DEFAULT_API;
+      const defProject = defaultProjectIdInput.value.trim() || DEFAULT_PROJECT_ID;
       const defId = defaultRundownIdInput.value.trim() || DEFAULT_RUNDOWN_ID;
       apiInput.value = defApi;
+      projectIdInput.value = defProject;
       rundownIdInput.value = defId;
-      saveApiConfig(defApi, defId);
+      saveApiConfig(defApi, defProject, defId);
       apiSavedInfo.textContent = "Standardwerte wiederhergestellt";
     });
 
     apiForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const defApi = defaultApiInput.value.trim() || DEFAULT_API;
+      const defProject = defaultProjectIdInput.value.trim() || DEFAULT_PROJECT_ID;
       const defId = defaultRundownIdInput.value.trim() || DEFAULT_RUNDOWN_ID;
-      saveApiConfig(apiInput.value.trim(), rundownIdInput.value.trim());
-      saveDefaultApiConfig(defApi, defId);
-      updateRestoreBtnLabel(defApi, defId);
+      saveApiConfig(
+        apiInput.value.trim() || DEFAULT_API,
+        projectIdInput.value.trim() || DEFAULT_PROJECT_ID,
+        rundownIdInput.value.trim() || DEFAULT_RUNDOWN_ID
+      );
+      saveDefaultApiConfig(defApi, defProject, defId);
+      updateRestoreBtnLabel(defApi, defProject, defId);
       apiSavedInfo.textContent = "Gespeichert";
       setTimeout(() => {
         closeApiModal();
@@ -3033,7 +3111,7 @@
 
     const initApiCfg = getStoredApiConfig();
     if (!localStorage.getItem(CONFIG_STORAGE_KEY)) {
-      saveApiConfig(initApiCfg.api, initApiCfg.rundownId);
+      saveApiConfig(initApiCfg.api, initApiCfg.projectId, initApiCfg.rundownId);
     }
     if (!localStorage.getItem(BOOKS_STORAGE_KEY)) {
       saveSongbooks();
@@ -3042,14 +3120,13 @@
       saveLineMapping();
     }
 
-
     const APPEARANCE_STORAGE_KEY = "appAppearance_v1";
     const ACCENT_COLORS = [
-      { id: "blue", name: "Blau", hex: "#0a84ff" },
-      { id: "indigo", name: "Indigo", hex: "#5e5ce6" },
-      { id: "mint", name: "Mint", hex: "#00c7be" },
-      { id: "orange", name: "Orange", hex: "#ff9f0a" },
-      { id: "coral", name: "Koralle", hex: "#ff453a" }
+      { id: "sage", name: "Salbei", hex: "#9ab9b3" },
+      { id: "peach", name: "Pfirsich", hex: "#ebc6a8" },
+      { id: "rose", name: "Rosé", hex: "#d98a82" },
+      { id: "olive", name: "Olive", hex: "#c5c39b" },
+      { id: "lavender", name: "Flieder", hex: "#b3a8c9" }
     ];
 
     const FONT_CHOICES = [
@@ -3075,7 +3152,7 @@
 
     const DEFAULT_APPEARANCE = {
       mode: "dark",
-      accent: "blue",
+      accent: "sage",
       textSize: "medium",
       font: "modern-sans"
     };
@@ -3087,7 +3164,7 @@
         const parsed = JSON.parse(raw);
         return {
           mode: parsed.mode === "light" ? "light" : "dark",
-          accent: ACCENT_COLORS.some((c) => c.id === parsed.accent) ? parsed.accent : "blue",
+          accent: ACCENT_COLORS.some((c) => c.id === parsed.accent) ? parsed.accent : "sage",
           textSize: ["small", "medium", "large"].includes(parsed.textSize) ? parsed.textSize : "medium",
           font: FONT_CHOICES.some((f) => f.id === parsed.font) ? parsed.font : "modern-sans"
         };
@@ -3101,7 +3178,7 @@
     function applyAppearance(next) {
       currentAppearance = {
         mode: next.mode === "light" ? "light" : "dark",
-        accent: ACCENT_COLORS.some((c) => c.id === next.accent) ? next.accent : "blue",
+        accent: ACCENT_COLORS.some((c) => c.id === next.accent) ? next.accent : "sage",
         textSize: ["small", "medium", "large"].includes(next.textSize) ? next.textSize : "medium",
         font: FONT_CHOICES.some((f) => f.id === next.font) ? next.font : "modern-sans"
       };
@@ -3175,7 +3252,6 @@
     });
 
     applyAppearance(currentAppearance);
-
     renderDisplay();
   </script>
   <script>
