@@ -1,6 +1,6 @@
 {
-  "name": "Glaubenslieder",
-  "short_name": "Glaubenslieder",
+  "name": "Liedereingabe",
+  "short_name": "Liedereingabe",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
