@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <meta name="theme-color" content="#0a84ff" />
   <link rel="manifest" href="./manifest.json" />
-  <title>Glaubenslieder</title>
+  <title>Liedereingabe</title>
   <style>
     :root {
       --bg-outer: #000000;
@@ -1563,7 +1563,7 @@
     const DEFAULT_API = "192.168.178.20";
     const DEFAULT_RUNDOWN_ID = "5MMWQ";
     const CONFIG_STORAGE_KEY = "appApiRundownConfig_v1";
-    const BOOKS_STORAGE_KEY = "appSongbooksCollection_v2";
+    const BOOKS_STORAGE_KEY = "appSongbooksCollection_v3";
     const MAPPING_STORAGE_KEY = "appLineFieldMapping_v4";
 
     const JSON_FIELDS = [
@@ -1654,10 +1654,7 @@
 
     let lineMapping = loadLineMapping();
 
-    const DEFAULT_BOOKS = [
-      { id: "glaubenslieder", name: "Glaubenslieder", songs: [] },
-      { id: "glorify", name: "Glorify", songs: [] }
-    ];
+    const DEFAULT_BOOKS = [];
 
     function loadSongbooks() {
       try {
@@ -1987,7 +1984,7 @@
       updateAKeyState();
 
       const activeBook = getActiveBook();
-      document.title = activeBook.name || "Glaubenslieder";
+      document.title = "Liedereingabe";
 
       const linesHtml = getFormattedLines(true);
       lineSong.innerHTML = linesHtml.line1;
@@ -2689,7 +2686,7 @@
         Liedauswahl: hasVariantA ? "a" : "",
         Liedtitel: customSongData?.title || "Beispieltitel",
         Autor: customSongData?.author || "Beispielautor",
-        Liederbuch: getActiveBook().name || "Glaubenslieder",
+        Liederbuch: getActiveBook().name || "Liedereingabe",
         Strophen: formatStanzasLogic(selectedStanzas) || "1-3"
       };
 
