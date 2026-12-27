@@ -1,4 +1,4 @@
-const CACHE_NAME = "liedereingabe-v38";
+const CACHE_NAME = "liedereingabe-v39";
 const ASSETS = ["./", "./index.html", "./manifest.json"];
 
 self.addEventListener("install", (event) => {
